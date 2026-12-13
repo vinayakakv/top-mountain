@@ -61,7 +61,7 @@
   display: flex;
   gap: 6px;
 }
-.viewer button,
+.viewer :is(nav, dialog) button,
 .viewer .terrain .controls button {
   cursor: pointer;
   border: 1px solid var(--line);
@@ -72,7 +72,7 @@
   border-radius: 24px;
   margin: 0;
 }
-.viewer button:hover,
+.viewer button:not(.stick):hover,
 .viewer button[aria-pressed="true"],
 .viewer #toggle {
   background: var(--green);
@@ -164,6 +164,9 @@
   bottom: 19px;
   left: 176px;
   font: 11px monospace;
+}
+.viewer .tile-status::before {
+  content: "· ";
 }
 .viewer .playground .credit {
   bottom: 16px;

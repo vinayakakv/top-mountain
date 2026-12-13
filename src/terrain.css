@@ -159,6 +159,7 @@ button {
 }
 .orbit-pad button {
   display: grid;
+  font: 600 16px/1 system-ui;
   place-items: center;
   background: #14261dcc;
   color: #eef7ed;

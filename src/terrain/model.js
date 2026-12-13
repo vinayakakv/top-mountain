@@ -293,12 +293,13 @@ export async function model(canvas, playground, paintSky) {
       const lat = 13.286111 - camera.position.z / 110.63
       const lon = 75.373889 + camera.position.x / 108.36
       readout.textContent =
+        "Camera · " +
         lat.toFixed(4) +
         "° N · " +
         lon.toFixed(4) +
         "° E · " +
         Math.round(1160 + (camera.position.y * 1000) / scale) +
-        " m · " +
+        " m AMSL · " +
         String(bearing).padStart(3, "0") +
         "° " +
         ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][
