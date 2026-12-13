@@ -67,8 +67,16 @@ body {
   display: grid;
   place-items: center;
   padding: 0;
-  line-height: 1;
-  font-size: 1.2rem;
+}
+.terrain button svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .hero-camera button:hover {
   background: var(--green);

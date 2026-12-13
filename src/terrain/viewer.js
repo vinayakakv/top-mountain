@@ -1,3 +1,4 @@
+import { dismissOnTap } from "../dismiss"
 import { banks } from "./banks"
 import { catalogue, dome } from "./skydome"
 import { interval } from "./weather"
@@ -245,11 +246,31 @@ export function viewer(root, ui, terrain, render, notify) {
     sync()
     save()
   }
-  toggle.onclick = () => {
-    form.hidden = !form.hidden
-    toggle.setAttribute("aria-expanded", String(!form.hidden))
+  function setPanel(open, focus = true) {
+    form.hidden = !open
+    toggle.setAttribute("aria-expanded", String(open))
+    if (focus) (open ? form : toggle).focus({ preventScroll: true })
     save()
   }
+  toggle.onclick = () => setPanel(form.hidden)
+  form.querySelector(".close").onclick = () => setPanel(false)
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      !form.hidden &&
+      !event.defaultPrevented &&
+      !document.querySelector("dialog[open]")
+    ) {
+      event.preventDefault()
+      setPanel(false)
+    }
+  })
+  dismissOnTap(
+    form,
+    () => !form.hidden,
+    () => setPanel(false, false),
+    toggle,
+  )
   for (const g of groups) g.ontoggle = schedule
   form.onsubmit = (e) => e.preventDefault()
   form.querySelector(".auto").onclick = () => {

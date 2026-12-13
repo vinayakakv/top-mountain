@@ -31,10 +31,20 @@
           </div>
 
           <div class="hero-camera" hidden>
-            <button data-zoom="0.847" aria-label="Zoom out">−</button>
-            <button data-zoom="1.18" aria-label="Zoom in">+</button>
+            <button data-zoom="0.847" aria-label="Zoom out">
+              <svg aria-hidden="true" viewBox="0 0 20 20">
+                <path d="M4 10h12" />
+              </svg>
+            </button>
+            <button data-zoom="1.18" aria-label="Zoom in">
+              <svg aria-hidden="true" viewBox="0 0 20 20">
+                <path d="M4 10h12M10 4v12" />
+              </svg>
+            </button>
             <button class="home-view" aria-label="Reset mountain view">
-              ↺
+              <svg aria-hidden="true" viewBox="0 0 20 20">
+                <path d="M3.5 4v5h5M3.7 8.6a6.5 6.5 0 1 1 .6 4.6" />
+              </svg>
             </button>
           </div>
         </div>
@@ -49,10 +59,21 @@
           <span class="status">Western Ghats</span>
         </div>
 
-        <form id="panel" class="controls" hidden>
+        <form
+          id="panel"
+          class="controls"
+          aria-labelledby="toggle"
+          tabindex="-1"
+          hidden
+        >
           <div class="actions">
             <button type="button" class="reset">Reset to live</button>
             <button type="button" class="share">Copy link</button>
+            <button type="button" class="close" aria-label="Close controls">
+              <svg aria-hidden="true" viewBox="0 0 20 20">
+                <path d="M5 5l10 10M5 15 15 5" />
+              </svg>
+            </button>
           </div>
           <details open id="conditions">
             <summary>Weather &amp; time</summary>
@@ -235,13 +256,15 @@
         </h1>
         <nav>
           <button id="look" aria-pressed="false">Look around</button>
-          <button id="about">About</button>
+          <button id="about" aria-haspopup="dialog" aria-controls="info">
+            About
+          </button>
           <button id="toggle" aria-controls="panel" aria-expanded="false">
             Controls
           </button>
         </nav>
       </header>
-      <dialog aria-labelledby="title">
+      <dialog id="info" aria-labelledby="title">
         <form method="dialog"><button>Close</button></form>
         <h2 id="title">Reading the ridges</h2>
         <p>

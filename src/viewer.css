@@ -139,6 +139,20 @@
 }
 .viewer .actions {
   justify-content: space-between;
+  flex-wrap: wrap;
+}
+.viewer .terrain .controls .close {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+}
+.terrain :focus-visible,
+.viewer :focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #10201e;
 }
 .viewer .controls .palette {
   margin-top: 12px;
