@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env*
+.DS_Store
+
+# Raw GIS inputs and scratch files
+*.hgt
+*.tif
+*.tiff
+*.raw
+*.webp
+stars.6.json

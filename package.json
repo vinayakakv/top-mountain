@@ -1,0 +1,22 @@
+{
+  "name": "top-mountain",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --strictPort"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "5.2.6",
+    "fast-png": "8.0.0",
+    "suncalc": "1.9.0",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "sharp": "0.34.3",
+    "typescript": "5.8.3",
+    "vite": "7.3.5"
+  }
+}

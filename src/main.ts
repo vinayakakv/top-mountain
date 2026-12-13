@@ -1,0 +1,36 @@
+import "@fontsource-variable/jetbrains-mono/wght.css"
+import "./terrain.css"
+import "./viewer.css"
+import { palette } from "./terrain/palette"
+import { start } from "./terrain/start"
+
+const embed = new URLSearchParams(location.search).get("embed") === "true"
+const root = document.querySelector<HTMLElement>(".terrain")!
+if (embed) {
+  root.classList.remove("playground")
+  document
+    .querySelectorAll("header, dialog, .orbit-pad, .controls, .geo, .credit")
+    .forEach((el) => el.remove())
+  root.querySelector<HTMLElement>(".caption")!.hidden = true
+} else {
+  document.body.classList.add("viewer")
+  root.querySelector(".hero-camera")!.remove()
+  const dialog = document.querySelector("dialog")!
+  document.getElementById("about")!.onclick = () => dialog.showModal()
+  for (const [key, value] of Object.entries(palette)) {
+    root.querySelector<HTMLInputElement>(
+      'input[name="' + key + '"]',
+    )!.defaultValue = value
+  }
+}
+
+type Update =
+  | { status: string }
+  | { camera: Record<"yaw" | "pitch" | "zoom" | "shift", number> }
+function notify(update: Update) {
+  if (embed && parent !== window) {
+    // Only public scene information is shared with the embedding page.
+    parent.postMessage({ type: "top-mountain", ...update }, "*")
+  }
+}
+start(root, notify)

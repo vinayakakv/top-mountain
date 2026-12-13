@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Top mountain - playground</title>
+  </head>
+  <body>
+    <main>
+      <div class="terrain playground">
+        <div class="stage">
+          <canvas class="sky" aria-hidden="true"></canvas>
+          <canvas
+            class="land"
+            tabindex="0"
+            aria-label="Top Mountain terrain. Drag or use arrow keys to orbit. Use plus and minus to zoom."
+          ></canvas>
+
+          <div class="orbit-pad">
+            <button
+              class="stick"
+              aria-label="Orbit terrain with joystick or arrow keys"
+              title="Drag to orbit"
+            >
+              <span></span>
+            </button>
+            <div>
+              <button aria-label="Zoom in" data-zoom="1.18">+</button>
+              <button aria-label="Zoom out" data-zoom="0.847">−</button>
+            </div>
+          </div>
+
+          <div class="hero-camera" hidden>
+            <button data-zoom="0.847" aria-label="Zoom out">−</button>
+            <button data-zoom="1.18" aria-label="Zoom in">+</button>
+            <button class="home-view" aria-label="Reset mountain view">
+              ↺
+            </button>
+          </div>
+        </div>
+
+        <div class="geo">
+          <span class="camera-readout"></span>
+          <span class="tile-status">Local terrain</span>
+        </div>
+        <div class="caption">
+          <span class="place">Western Ghats · India</span>
+
+          <span class="status">Western Ghats</span>
+        </div>
+
+        <form id="panel" class="controls" hidden>
+          <div class="actions">
+            <button type="button" class="reset">Reset to live</button>
+            <button type="button" class="share">Copy link</button>
+          </div>
+          <details open id="conditions">
+            <summary>Weather &amp; time</summary>
+            <div class="fields">
+              <label>
+                Conditions
+                <select name="weather">
+                  <option>Live</option>
+                  <option>Clear</option>
+                  <option>Cloudy</option>
+                  <option>Fog</option>
+                  <option>Rain</option>
+                  <option>Thunderstorm</option>
+                </select>
+              </label>
+
+              <label>
+                Date
+                <input
+                  type="date"
+                  name="date"
+                  min="1900-01-01"
+                  max="2100-12-31"
+                />
+              </label>
+              <label>
+                Time · IST
+                <input type="time" name="time" value="12:00" required />
+              </label>
+            </div>
+            <div class="wind">
+              <label>
+                Wind from
+
+                <output class="bearing"></output>
+                <input
+                  name="direction"
+                  type="range"
+                  min="0"
+                  max="360"
+                  value="255"
+                />
+              </label>
+              <label>
+                Speed
+
+                <output class="speed"></output>
+                <input
+                  name="wind"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step=".1"
+                  value="12"
+                />
+              </label>
+            </div>
+          </details>
+          <details id="atmosphere">
+            <summary>Atmosphere</summary>
+            <label class="reading"
+              >Cloud base · m ASL<input
+                type="number"
+                name="base"
+                min="0"
+                max="8000"
+                step="1" /></label
+            ><label class="reading"
+              >Visibility · km<input
+                type="number"
+                name="visibility"
+                min="0.1"
+                max="150"
+                step="0.1" /></label
+            ><label class="reading"
+              >Humidity · %<input
+                type="number"
+                name="humidity"
+                min="0"
+                max="100"
+                step="1" /></label
+            ><label class="reading"
+              >Aerosol optical depth<input
+                type="number"
+                name="aod"
+                min="0"
+                max="5"
+                step="0.01" /></label
+            ><label class="reading"
+              >Limiting magnitude<input
+                type="number"
+                name="magnitude"
+                min="-1"
+                max="6"
+                step="0.1"
+            /></label>
+
+            <label>
+              Star brightness
+
+              <output class="intensity"></output>
+              <input
+                name="brightness"
+                type="range"
+                min="0"
+                max="3"
+                step=".1"
+                value="1.6"
+              />
+            </label>
+            <label>
+              <input name="twinkle" type="checkbox" checked /> Twinkle
+            </label>
+            <p class="report"></p>
+            <button class="auto" type="button">Use automatic values</button>
+          </details>
+          <details id="surface">
+            <summary>Terrain &amp; lighting</summary>
+            <label>
+              Surface
+              <select name="style">
+                <option>Natural</option>
+                <option>Mesh</option>
+                <option>Relief</option>
+                <option>Contours</option>
+                <option>Wire</option>
+                <option>Grass mask</option>
+              </select>
+            </label>
+            <label>
+              Height
+
+              <output class="height-value">1.5×</output>
+              <input
+                name="height"
+                type="range"
+                min="1"
+                max="4"
+                value="1.5"
+                step=".1"
+              />
+            </label>
+            <label class="smooth">
+              <input type="checkbox" name="smooth" checked /> Smooth
+            </label>
+            <label>
+              <input type="checkbox" name="shadows" checked /> Cast shadows
+            </label>
+            <label class="lightning">
+              <input type="checkbox" name="lightning" checked /> Lightning
+            </label>
+            <div class="palette">
+              <label> <input type="color" name="forest" /> Forest </label>
+              <label>
+                <input type="color" name="dryGrass" />
+                Dry grass
+              </label>
+              <label>
+                <input type="color" name="wetGrass" />
+                Monsoon grass
+              </label>
+              <button type="button" class="restore">Reset colours</button>
+            </div>
+          </details>
+        </form>
+
+        <div class="credit">
+          Weather by <a href="https://open-meteo.com/">Open-Meteo</a>
+        </div>
+      </div>
+
+      <header>
+        <h1>
+          <a
+            href="https://me.vinayakakv.com/p/the-top-mountain"
+            target="_blank"
+            rel="noopener"
+            >Top mountain <sup>↗</sup></a
+          >
+        </h1>
+        <nav>
+          <button id="look" aria-pressed="false">Look around</button>
+          <button id="about">About</button>
+          <button id="toggle" aria-controls="panel" aria-expanded="false">
+            Controls
+          </button>
+        </nav>
+      </header>
+      <dialog aria-labelledby="title">
+        <form method="dialog"><button>Close</button></form>
+        <h2 id="title">Reading the ridges</h2>
+        <p>
+          Orbit with the joystick, arrow keys or a drag. Choose Look around to
+          turn in place and look up at the stars. Scroll or use + and − to zoom.
+          The link updates as you explore.
+        </p>
+        <div class="sources">
+          <img
+            src="/terrain/landsat.png"
+            width="167"
+            height="189"
+            alt="Landsat image with a brown ridge between forests, north at top"
+          />
+          <div>
+            <p>
+              The January image is north up. Choose Grass mask to compare the
+              pale grassland estimate with darker forest.
+            </p>
+            <p>
+              The central 5 × 5.8 km uses 31,563 elevation samples from
+              N13E075.hgt. The surrounding ridges use
+              <a href="https://mapterhorn.com/attribution/"
+                >Mapterhorn terrain tiles</a
+              >
+              with a local overview for offline use. Zoom stays centred on Top
+              Mountain (13.2861° N, 75.3739° E). The coordinates under the view
+              show the camera position.
+            </p>
+            <p>
+              The mask estimates grass cover from a Landsat 8 colour image taken
+              on 29 January 2024 (USGS, path 145, row 051). Shadows, bare ground
+              and farms can fool it.
+            </p>
+            <p>
+              The map extends 100 km in each direction. Beyond the Landsat area,
+              the forest and grass colours use an adapted
+              <a href="https://doi.org/10.5281/zenodo.7254221"
+                >ESA WorldCover 2021 v200</a
+              >
+              map (© ESA WorldCover project 2021,
+              <a href="https://creativecommons.org/licenses/by/4.0/"
+                >CC BY 4.0</a
+              >). Fields and shrubs get a partial seasonal tint. Blue shows
+              water in the grass mask. Seasonal grass colour is illustrative.
+            </p>
+            <p>
+              Live weather uses 25
+              <a href="https://open-meteo.com/">Open-Meteo</a> forecasts across
+              the region and CAMS aerosol data. Cloud bases approximate the
+              lifting condensation level from temperature and dew point above
+              the model surface. Rain uses a layered nimbostratus model.
+              Thunderstorms add a rising core and a spreading anvil. The viewer
+              estimates how much sunlight and moonlight pass through the
+              simulated cloud volume. Cloud shapes and lightning are
+              illustrative. Wind motion is accelerated. Blank inputs follow
+              automatic estimates shown as placeholders.
+            </p>
+            <p>
+              SunCalc supplies solar and lunar positions. The night sky uses
+              5,044 stars from
+              <a href="/terrain/stars-LICENSE.txt">XHIP via D3-Celestial</a>.
+              The atmospheric colours and extinction approximate local
+              conditions.
+            </p>
+          </div>
+        </div>
+      </dialog>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

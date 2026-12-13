@@ -1,0 +1,261 @@
+body {
+  margin: 0;
+  font: 15px system-ui;
+  --green: #b6e7cb;
+  --paper: #16221f;
+}
+
+.terrain {
+  min-width: 0;
+}
+.stage {
+  height: 100dvh;
+  position: relative;
+}
+.stage > canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  margin: 0;
+}
+.sky {
+  pointer-events: none;
+}
+.terrain:not(.playground) canvas {
+  filter: brightness(var(--exposure, 1));
+}
+.terrain:not(.playground) .stage {
+  overflow: hidden;
+
+  background: linear-gradient(
+    var(--sky-top, #172435),
+    var(--sky-haze, #94abbc) var(--horizon, 45%)
+  );
+}
+.playground .stage {
+  aspect-ratio: auto;
+  height: 100%;
+  background: linear-gradient(
+    var(--sky-top, #172435),
+    var(--sky-haze, #94abbc) var(--horizon, 45%)
+  );
+  overflow: hidden;
+}
+.land {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+.land:active {
+  cursor: grabbing;
+}
+.hero-camera:not([hidden]) {
+  display: flex;
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  gap: 0.25rem;
+}
+.hero-camera button {
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  background: #10201eda;
+  color: #f7f7ee;
+  border: 1px solid #ffffff55;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+  font-size: 1.2rem;
+}
+.hero-camera button:hover {
+  background: var(--green);
+  color: var(--paper);
+}
+.playground .land {
+  touch-action: none;
+  cursor: grab;
+  outline-offset: -4px;
+}
+.controls[hidden] {
+  display: none;
+}
+.caption,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.caption {
+  font-size: 0.93rem;
+  margin: 0.8rem 0 0.25rem;
+}
+.place {
+  font-weight: 600;
+}
+.status,
+.credit {
+  font:
+    0.77rem/1.5 "JetBrains Mono Variable",
+    monospace;
+  color: var(--muted);
+}
+
+.credit {
+  text-align: right;
+  font-size: 0.68rem;
+}
+.controls {
+  padding: 1rem 0;
+  border-block: 1px solid var(--line);
+  margin: 1rem 0;
+}
+label {
+  font-size: 0.86rem;
+  display: block;
+  color: var(--muted);
+}
+select,
+input,
+button {
+  accent-color: var(--green);
+  font: inherit;
+}
+select,
+input:not([type="checkbox"]),
+button {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  display: block;
+  margin-top: 0.3rem;
+}
+button {
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .caption {
+    font-size: 0.85rem;
+  }
+  .controls {
+    justify-content: start;
+    gap: 1rem;
+  }
+}
+
+.orbit-pad {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+}
+.orbit-pad button {
+  display: grid;
+  place-items: center;
+  background: #14261dcc;
+  color: #eef7ed;
+  border: 1px solid #ffffff50;
+  margin: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  padding: 0;
+}
+.orbit-pad button + button {
+  margin-top: 5px;
+}
+.orbit-pad .stick {
+  width: 76px;
+  height: 76px;
+  touch-action: none;
+  cursor: grab;
+  background: radial-gradient(circle, #698b7877, #13251ee0);
+}
+.stick span {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #d0ebdc;
+  box-shadow: 0 3px 8px #0006;
+}
+.wind {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.wind label {
+  flex: 1 1 140px;
+}
+.wind input {
+  width: 100%;
+  box-sizing: border-box;
+}
+.wind output {
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 600px) {
+  .orbit-pad {
+    scale: 0.8;
+    transform-origin: left bottom;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightning {
+    display: none;
+  }
+}
+
+.palette {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+.palette label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.palette input[type="color"] {
+  width: 2.35rem;
+  height: 2.2rem;
+  padding: 2px;
+  margin: 0;
+  cursor: pointer;
+}
+.palette button {
+  margin: 0 0 0 auto;
+}
+.playground .sky {
+  mask-image: none;
+}
+.geo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  font:
+    0.75rem/1.6 "JetBrains Mono Variable",
+    monospace;
+  color: var(--muted);
+}
+.caption[hidden] {
+  display: none;
+}
